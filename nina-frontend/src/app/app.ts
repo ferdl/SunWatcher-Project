@@ -44,6 +44,13 @@ export class App implements OnInit {
   // Wir definieren images als Signal
   images = signal<string[]>([]);
   isAdmin = signal<boolean>(false);
+  passwordChangeOpen = signal(false);
+  passwordChangeError = signal<string | null>(null);
+  passwordChangeInProgress = signal(false);
+
+  currentPassword = '';
+  newPassword = '';
+  confirmNewPassword = '';
 
   selectedImage: string | null = null;
   private readonly imageBaseUrl = '/api/images-serve/';
@@ -144,6 +151,59 @@ export class App implements OnInit {
         });
       }
     }
+  }
+
+  openPasswordChange() {
+    this.passwordChangeError.set(null);
+    this.passwordChangeOpen.set(true);
+  }
+
+  closePasswordChange() {
+    this.passwordChangeOpen.set(false);
+    this.passwordChangeError.set(null);
+    this.currentPassword = '';
+    this.newPassword = '';
+    this.confirmNewPassword = '';
+  }
+
+  changeAdminPassword() {
+    if (this.newPassword.length < 12 || new TextEncoder().encode(this.newPassword).length > 72) {
+      this.passwordChangeError.set('Das neue Passwort muss mindestens 12 Zeichen und höchstens 72 UTF-8-Bytes haben.');
+      return;
+    }
+
+    if (this.newPassword !== this.confirmNewPassword) {
+      this.passwordChangeError.set('Die neuen Passwörter stimmen nicht überein.');
+      return;
+    }
+
+    const token = localStorage.getItem('jwt_token');
+    if (!token) {
+      this.logout();
+      return;
+    }
+
+    this.passwordChangeInProgress.set(true);
+    this.http.post<void>(
+      '/api/auth/change-password',
+      { currentPassword: this.currentPassword, newPassword: this.newPassword },
+      { headers: new HttpHeaders({ Authorization: `Bearer ${token}` }) }
+    ).subscribe({
+      next: () => {
+        this.passwordChangeInProgress.set(false);
+        this.closePasswordChange();
+        this.logout();
+        alert('Passwort geändert. Bitte melde dich mit dem neuen Passwort erneut an.');
+      },
+      error: (error) => {
+        this.passwordChangeInProgress.set(false);
+        this.passwordChangeError.set(
+          error.status === 401
+            ? 'Das aktuelle Passwort ist falsch. Bitte prüfe deine Eingabe.'
+            : 'Das Passwort konnte nicht geändert werden. Bitte versuche es erneut.'
+        );
+      }
+    });
   }
 
   // nina-frontend/src/app/app.ts

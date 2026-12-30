@@ -40,9 +40,13 @@ Frontend/Nginx: docker compose logs -f frontend
 Environment-Variablen (.env)
 Die Datei .env wird niemals eingecheckt. Sie muss auf jedem System manuell erstellt werden:
 
-Lokal: Nutze SSL_PATH=./certs_local und Ports 8082/8443.
+Lokal: Nutze SSL_PATH=./certs_local und Ports 8082/8443. Setze außerdem JWT_SECRET auf einen zufälligen Wert mit mindestens 32 UTF-8-Bytes.
 
-Server: Nutze SSL_PATH=/etc/letsencrypt und Ports 80/443.
+Server: Nutze SSL_PATH=/etc/letsencrypt und Ports 80/443. Setze JWT_SECRET auf einen zufälligen Wert mit mindestens 32 UTF-8-Bytes; erzeugen kannst du ihn zum Beispiel mit `openssl rand -hex 32`.
+
+ADMIN_INITIAL_PASSWORD ist optional und wird nur zum erstmaligen Anlegen des Admin-Kontos verwendet. Ohne diese Variable wird kein Admin mit einem bekannten Standardpasswort angelegt. Bestehende Admin-Konten werden dadurch nicht geändert.
+
+Admin-Passwort wechseln: Nach dem Deployment mit dem aktuellen Passwort über Strg+Umschalt+L anmelden und im Footer „Admin-Passwort ändern“ wählen. Das neue Passwort muss mindestens 12 Zeichen lang sein. Eine Änderung von JWT_SECRET macht bestehende Login-Tokens ungültig; danach erneut anmelden.
 
 Das MAIL_PASSWORD  und POSTGRES_PASSWORD werden hier zentral verwaltet.
 

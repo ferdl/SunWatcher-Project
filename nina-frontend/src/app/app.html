@@ -64,8 +64,47 @@
         <a routerLink="/kontakt">Kontakt</a>
         <a routerLink="/impressum">Impressum</a>
         <a routerLink="/datenschutz">Datenschutz</a>
+        @if (isAdmin()) {
+          <button type="button" class="password-change-button" (click)="openPasswordChange()">
+            Admin-Passwort ändern
+          </button>
+        }
       </div>
     </div>
+
+    @if (passwordChangeOpen()) {
+      <div class="password-modal-backdrop">
+        <form class="password-modal" (ngSubmit)="changeAdminPassword()" aria-labelledby="password-modal-title">
+          <h2 id="password-modal-title">Admin-Passwort ändern</h2>
+          <label>
+            Aktuelles Passwort
+            <input type="password" name="currentPassword" [(ngModel)]="currentPassword"
+                   autocomplete="current-password" required>
+          </label>
+          <label>
+            Neues Passwort (mindestens 12 Zeichen)
+            <input type="password" name="newPassword" [(ngModel)]="newPassword"
+                   autocomplete="new-password" minlength="12" maxlength="72" required>
+          </label>
+          <label>
+            Neues Passwort wiederholen
+            <input type="password" name="confirmNewPassword" [(ngModel)]="confirmNewPassword"
+                   autocomplete="new-password" minlength="12" maxlength="72" required>
+          </label>
+          @if (passwordChangeError()) {
+            <p class="password-modal-error" role="alert">{{ passwordChangeError() }}</p>
+          }
+          <div class="password-modal-actions">
+            <button type="button" (click)="closePasswordChange()" [disabled]="passwordChangeInProgress()">
+              Abbrechen
+            </button>
+            <button type="submit" [disabled]="passwordChangeInProgress()">
+              Passwort speichern
+            </button>
+          </div>
+        </form>
+      </div>
+    }
 
     <div class="footer-bottom">
       <p>&copy; 2026 Nina Fotografie. Alle Rechte vorbehalten.</p>

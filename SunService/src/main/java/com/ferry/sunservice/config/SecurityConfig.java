@@ -57,7 +57,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                         // 2. Öffentliche Pfade
-                        .requestMatchers("/api/auth/**", "/api/contact").permitAll()
+                        .requestMatchers("/api/auth/login", "/api/contact").permitAll()
                         .requestMatchers("/api/images-serve/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/gallery/images").permitAll()
 

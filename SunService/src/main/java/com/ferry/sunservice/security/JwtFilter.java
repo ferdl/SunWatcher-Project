@@ -33,7 +33,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
         // 1. BYPASS: Wenn die Anfrage an den Auth-Endpunkt geht, ignorieren wir den Filter.
         // Ohne dies würde der Filter versuchen, einen Token zu validieren, der beim Login noch gar nicht existiert.
-        if (path.startsWith("/api/auth/")) {
+        if (path.equals("/api/auth/login")) {
             filterChain.doFilter(request, response);
             return;
         }

@@ -5,12 +5,16 @@ import com.ferry.sunservice.model.User;
 import com.ferry.sunservice.repository.LocationRepository;
 import com.ferry.sunservice.repository.UserRepository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
 public class DataInitializer {
+
+    @Value("${app.admin.initial-password:}")
+    private String initialAdminPassword;
 
     @Bean
     CommandLineRunner initDatabase(LocationRepository repository, UserRepository userRepo, PasswordEncoder encoder) {
@@ -24,7 +28,11 @@ public class DataInitializer {
 
             // Das Gleiche für den Admin-User
             if (userRepo.findByUsername("admin").isEmpty()) {
-                userRepo.save(new User("admin", encoder.encode("password123")));
+                if (initialAdminPassword.isBlank()) {
+                    System.out.println("Admin-User nicht angelegt: APP_ADMIN_INITIAL_PASSWORD ist nicht gesetzt.");
+                } else {
+                    userRepo.save(new User("admin", encoder.encode(initialAdminPassword)));
+                }
             }
         };
     }
