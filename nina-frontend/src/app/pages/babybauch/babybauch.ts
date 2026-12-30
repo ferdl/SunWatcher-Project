@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
@@ -8,6 +8,7 @@ import { HttpClient } from '@angular/common/http';
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './babybauch.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./babybauch.css']
 })
 export class Babybauch implements OnInit {

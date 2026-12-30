@@ -1,4 +1,7 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { Familie } from './familie';
 
@@ -8,7 +11,8 @@ describe('Familie', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Familie]
+      imports: [Familie],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])]
     })
     .compileComponents();
 
