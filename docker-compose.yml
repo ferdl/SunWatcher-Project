@@ -7,7 +7,7 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=sundb
     ports:
-      - "5432:5432" # <-- Hier NUR 5432 belassen, 8080 hier entfernen!
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -23,7 +23,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "8080:8080" # <-- Hier muss "8080:8080" stehen!
+      - "127.0.0.1:8080:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/sundb
       - SPRING_DATASOURCE_USERNAME=postgres
